@@ -113,7 +113,7 @@ final class PhotoLibraryService: ObservableObject {
     func deleteAssets(_ assets: [PHAsset]) async -> Bool {
         do {
             try await PHPhotoLibrary.shared().performChanges {
-                PHAssetChangeRequest.deleteAssets(assets)
+                PHAssetChangeRequest.deleteAssets(assets as NSFastEnumeration)
             }
             return true
         } catch {
