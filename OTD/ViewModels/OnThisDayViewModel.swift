@@ -16,8 +16,8 @@ final class OnThisDayViewModel: ObservableObject {
 
     private let photoService: PhotoLibraryService
 
-    init(photoService: PhotoLibraryService = PhotoLibraryService()) {
-        self.photoService = photoService
+    init() {
+        self.photoService = PhotoLibraryService()
         self.authorizationStatus = photoService.authorizationStatus
     }
 
