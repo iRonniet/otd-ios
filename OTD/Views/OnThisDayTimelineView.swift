@@ -3,6 +3,7 @@ import SwiftUI
 struct OnThisDayTimelineView: View {
     @ObservedObject var viewModel: OnThisDayViewModel
     @State private var columnCount = 3
+    @State private var previewAsset: PhotoAsset?
 
     private var gridColumns: [GridItem] {
         Array(repeating: GridItem(.adaptive(minimum: 100), spacing: 4), count: columnCount)
@@ -42,6 +43,9 @@ struct OnThisDayTimelineView: View {
                                         photoAsset: photoAsset,
                                         isSelected: viewModel.selectedAssets.contains(photoAsset.id),
                                         onTap: {
+                                            previewAsset = photoAsset
+                                        },
+                                        onLongPress: {
                                             viewModel.toggleSelection(photoAsset)
                                         },
                                         thumbnailProvider: { asset, size, completion in
@@ -58,6 +62,24 @@ struct OnThisDayTimelineView: View {
                 }
                 .listStyle(.plain)
             }
+        }
+        .fullScreenCover(item: $previewAsset) { photoAsset in
+            FullScreenPhotoView(
+                photoAsset: photoAsset,
+                isSelected: viewModel.selectedAssets.contains(photoAsset.id),
+                onToggleSelection: {
+                    viewModel.toggleSelection(photoAsset)
+                },
+                onDismiss: {
+                    previewAsset = nil
+                },
+                imageProvider: { asset, size, completion in
+                    viewModel.thumbnail(for: asset, size: size, completion: completion)
+                },
+                onCancel: { id in
+                    viewModel.cancelThumbnailRequest(id)
+                }
+            )
         }
     }
 }

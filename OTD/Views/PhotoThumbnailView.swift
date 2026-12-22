@@ -5,6 +5,7 @@ struct PhotoThumbnailView: View {
     let photoAsset: PhotoAsset
     let isSelected: Bool
     let onTap: () -> Void
+    let onLongPress: () -> Void
     let thumbnailProvider: (PHAsset, CGSize, @escaping (UIImage?) -> Void) -> PHImageRequestID
     let onCancel: (PHImageRequestID) -> Void
 
@@ -42,7 +43,10 @@ struct PhotoThumbnailView: View {
         .onTapGesture {
             onTap()
         }
-        .accessibilityLabel(isSelected ? "Foto van \(photoAsset.year), geselecteerd. Tik om deselecteren." : "Foto van \(photoAsset.year). Tik om selecteren.")
+        .onLongPressGesture {
+            onLongPress()
+        }
+        .accessibilityLabel(isSelected ? "Foto van \(photoAsset.year), geselecteerd. Tik voor preview, lang drukken om deselecteren." : "Foto van \(photoAsset.year). Tik voor preview, lang drukken om selecteren.")
         .accessibilityAddTraits(.isButton)
         .task {
             requestID = thumbnailProvider(photoAsset.asset, thumbnailSize) { uiImage in
