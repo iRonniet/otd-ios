@@ -54,7 +54,7 @@ struct FullScreenPhotoView: View {
             }
         }
         .task {
-            let targetSize = PHImageManager.maximumSize
+            let targetSize = CGSize(width: 10000, height: 10000)
             requestID = imageProvider(photoAsset.asset, targetSize) { uiImage in
                 self.fullImage = uiImage
             }
