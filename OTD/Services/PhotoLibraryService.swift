@@ -1,5 +1,6 @@
 import Foundation
 import Photos
+import UIKit
 
 /// Service responsible for all PhotoKit interactions.
 /// Fetches assets matching the current day/month across all years,
@@ -33,7 +34,7 @@ final class PhotoLibraryService: ObservableObject {
         fetchOptions.includeAssetSourceTypes = [.typeUserLibrary]
         fetchOptions.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
 
-        let allAssets = PHAsset.fetchAssets(with: .images, options: fetchOptions)
+        let allAssets = PHAsset.fetchAssets(with: .image, options: fetchOptions)
         let videosFetch = PHAsset.fetchAssets(with: .video, options: fetchOptions)
 
         var matchingAssets: [PhotoAsset] = []
@@ -112,7 +113,7 @@ final class PhotoLibraryService: ObservableObject {
     func deleteAssets(_ assets: [PHAsset]) async -> Bool {
         do {
             try await PHPhotoLibrary.shared().performChanges {
-                PHAssetChangeRequest.deleteAssets(assets as NSFastEnumeration)
+                PHAssetChangeRequest.deleteAssets(assets)
             }
             return true
         } catch {

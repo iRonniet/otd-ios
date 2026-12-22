@@ -34,7 +34,7 @@ struct ContentView: View {
                     viewModel.cancelDelete()
                 }
             } message: {
-                Text("Dit verwijdert \(viewModel.selectedCount) foto('s)/video('s) permanently uit je bibliotheek. Dit kan niet ongedaan worden gemaakt.")
+                Text("Dit verwijdert \(viewModel.selectedCount) foto('s)/video('s) definitief uit je bibliotheek. Dit kan niet ongedaan worden gemaakt.")
             }
             .alert("Verwijderd", isPresented: $viewModel.showSuccessMessage) {
                 Button("OK") {

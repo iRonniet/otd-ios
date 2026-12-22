@@ -56,20 +56,3 @@ struct PhotoThumbnailView: View {
         }
     }
 }
-
-#if DEBUG
-#Preview {
-    PhotoThumbnailView(
-        photoAsset: PhotoAsset(
-            id: "test",
-            asset: PHAsset.forLocalIdentifier("preview", options: nil).firstObject!,
-            year: 2020,
-            creationDate: Date()
-        ),
-        isSelected: false,
-        onTap: {},
-        thumbnailProvider: { _, _, _ in PHInvalidImageRequestID },
-        onCancel: { _ in }
-    )
-}
-#endif

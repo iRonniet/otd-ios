@@ -24,7 +24,7 @@ struct OnThisDayTimelineView: View {
                     .accessibilityLabel("Verwijder \(viewModel.selectedCount) geselecteerde items")
                 }
                 .padding()
-                .background(Color(.systemBackground))
+                .background(Color(UIColor.systemBackground))
             }
 
             if viewModel.isLoading {
