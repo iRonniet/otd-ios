@@ -12,12 +12,11 @@
 		A10000000000000000000003 /* OnThisDayViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* OnThisDayViewModel.swift */; };
 		A10000000000000000000004 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000004 /* ContentView.swift */; };
 		A10000000000000000000005 /* PermissionExplanationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000005 /* PermissionExplanationView.swift */; };
-		A10000000000000000000006 /* OnThisDayTimelineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000006 /* OnThisDayTimelineView.swift */; };
-		A10000000000000000000007 /* PhotoThumbnailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000007 /* PhotoThumbnailView.swift */; };
 		A10000000000000000000008 /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000008 /* EmptyStateView.swift */; };
 		A10000000000000000000009 /* PhotoAsset.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000009 /* PhotoAsset.swift */; };
-		A1000000000000000000000A /* FullScreenPhotoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000B /* FullScreenPhotoView.swift */; };
 		A1000000000000000000000B /* AppIconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000C /* AppIconView.swift */; };
+		A1000000000000000000000D /* PhotoReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000E /* PhotoReviewView.swift */; };
+		A1000000000000000000000F /* ReviewSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000010 /* ReviewSummaryView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -26,13 +25,12 @@
 		A20000000000000000000003 /* OnThisDayViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnThisDayViewModel.swift; sourceTree = "<group>"; };
 		A20000000000000000000004 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		A20000000000000000000005 /* PermissionExplanationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionExplanationView.swift; sourceTree = "<group>"; };
-		A20000000000000000000006 /* OnThisDayTimelineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnThisDayTimelineView.swift; sourceTree = "<group>"; };
-		A20000000000000000000007 /* PhotoThumbnailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoThumbnailView.swift; sourceTree = "<group>"; };
 		A20000000000000000000008 /* EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStateView.swift; sourceTree = "<group>"; };
 		A20000000000000000000009 /* PhotoAsset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoAsset.swift; sourceTree = "<group>"; };
 		A2000000000000000000000A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		A2000000000000000000000B /* FullScreenPhotoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullScreenPhotoView.swift; sourceTree = "<group>"; };
 		A2000000000000000000000C /* AppIconView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIconView.swift; sourceTree = "<group>"; };
+		A2000000000000000000000E /* PhotoReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoReviewView.swift; sourceTree = "<group>"; };
+		A20000000000000000000010 /* ReviewSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewSummaryView.swift; sourceTree = "<group>"; };
 		A70000000000000000000001 /* OTD.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OTD.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -113,11 +111,10 @@
 			children = (
 				A20000000000000000000004 /* ContentView.swift */,
 				A20000000000000000000005 /* PermissionExplanationView.swift */,
-				A20000000000000000000006 /* OnThisDayTimelineView.swift */,
-				A20000000000000000000007 /* PhotoThumbnailView.swift */,
 				A20000000000000000000008 /* EmptyStateView.swift */,
-				A2000000000000000000000B /* FullScreenPhotoView.swift */,
 				A2000000000000000000000C /* AppIconView.swift */,
+				A2000000000000000000000E /* PhotoReviewView.swift */,
+				A20000000000000000000010 /* ReviewSummaryView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -184,12 +181,11 @@
 				A10000000000000000000003 /* OnThisDayViewModel.swift in Sources */,
 				A10000000000000000000004 /* ContentView.swift in Sources */,
 				A10000000000000000000005 /* PermissionExplanationView.swift in Sources */,
-				A10000000000000000000006 /* OnThisDayTimelineView.swift in Sources */,
-				A10000000000000000000007 /* PhotoThumbnailView.swift in Sources */,
 				A10000000000000000000008 /* EmptyStateView.swift in Sources */,
 				A10000000000000000000009 /* PhotoAsset.swift in Sources */,
-				A1000000000000000000000A /* FullScreenPhotoView.swift in Sources */,
 				A1000000000000000000000B /* AppIconView.swift in Sources */,
+				A1000000000000000000000D /* PhotoReviewView.swift in Sources */,
+				A1000000000000000000000F /* ReviewSummaryView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

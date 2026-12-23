@@ -8,40 +8,46 @@ struct ContentView: View {
             Group {
                 if !viewModel.hasFullAccess {
                     PermissionExplanationView(viewModel: viewModel)
-                } else if viewModel.sections.isEmpty && !viewModel.isLoading {
+                } else if viewModel.isLoading && viewModel.allPhotos.isEmpty {
+                    ProgressView("Foto's laden...")
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else if viewModel.allPhotos.isEmpty {
                     EmptyStateView(message: "Geen foto's op deze dag in vroegere jaren")
+                } else if viewModel.showSummary {
+                    ReviewSummaryView(viewModel: viewModel)
                 } else {
-                    OnThisDayTimelineView(viewModel: viewModel)
+                    PhotoReviewView(viewModel: viewModel)
                 }
             }
             .navigationTitle("OTD")
+            .navigationBarHidden(viewModel.hasFullAccess && !viewModel.allPhotos.isEmpty)
             .task {
-                if viewModel.hasFullAccess {
+                if viewModel.hasFullAccess && viewModel.allPhotos.isEmpty {
                     viewModel.loadAssets()
                 }
             }
             .confirmationDialog(
-                "Weet je het zeker?",
+                "Foto's verwijderen?",
                 isPresented: $viewModel.showDeleteConfirmation,
                 titleVisibility: .visible
             ) {
-                Button("Verwijder \(viewModel.selectedCount) item(s)", role: .destructive) {
+                Button("Verwijder \(viewModel.deletedPhotos.count) foto('s)", role: .destructive) {
                     Task {
-                        await viewModel.deleteSelected()
+                        await viewModel.deleteMarkedAssets()
                     }
                 }
                 Button("Annuleren", role: .cancel) {
-                    viewModel.cancelDelete()
+                    viewModel.cancelDeleteAll()
                 }
             } message: {
-                Text("Dit verwijdert \(viewModel.selectedCount) foto('s)/video('s) definitief uit je bibliotheek. Dit kan niet ongedaan worden gemaakt.")
+                Text("Dit verwijdert \(viewModel.deletedPhotos.count) foto('s) definitief uit je bibliotheek. Dit kan niet ongedaan worden gemaakt.")
             }
             .alert("Verwijderd", isPresented: $viewModel.showSuccessMessage) {
                 Button("OK") {
                     viewModel.dismissSuccess()
                 }
             } message: {
-                Text("De geselecteerde items zijn verwijderd.")
+                Text("De gemarkeerde foto('s) zijn verwijderd.")
             }
             .alert("Fout", isPresented: Binding(
                 get: { viewModel.deleteErrorMessage != nil },
