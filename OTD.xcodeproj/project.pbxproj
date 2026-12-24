@@ -14,9 +14,9 @@
 		A10000000000000000000005 /* PermissionExplanationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000005 /* PermissionExplanationView.swift */; };
 		A10000000000000000000008 /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000008 /* EmptyStateView.swift */; };
 		A10000000000000000000009 /* PhotoAsset.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000009 /* PhotoAsset.swift */; };
-		A1000000000000000000000B /* AppIconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000C /* AppIconView.swift */; };
 		A1000000000000000000000D /* PhotoReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000E /* PhotoReviewView.swift */; };
 		A1000000000000000000000F /* ReviewSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000010 /* ReviewSummaryView.swift */; };
+		A10000000000000000000010 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000011 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -28,9 +28,9 @@
 		A20000000000000000000008 /* EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStateView.swift; sourceTree = "<group>"; };
 		A20000000000000000000009 /* PhotoAsset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoAsset.swift; sourceTree = "<group>"; };
 		A2000000000000000000000A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		A2000000000000000000000C /* AppIconView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIconView.swift; sourceTree = "<group>"; };
 		A2000000000000000000000E /* PhotoReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoReviewView.swift; sourceTree = "<group>"; };
 		A20000000000000000000010 /* ReviewSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewSummaryView.swift; sourceTree = "<group>"; };
+		A20000000000000000000011 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A70000000000000000000001 /* OTD.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OTD.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -43,6 +43,17 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A30000000000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000010 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXGroup section */
 		A40000000000000000000001 = {
@@ -63,6 +74,7 @@
 				A40000000000000000000007 /* ViewModels */,
 				A40000000000000000000008 /* Views */,
 				A2000000000000000000000A /* Info.plist */,
+				A20000000000000000000011 /* Assets.xcassets */,
 			);
 			path = OTD;
 			sourceTree = "<group>";
@@ -112,7 +124,6 @@
 				A20000000000000000000004 /* ContentView.swift */,
 				A20000000000000000000005 /* PermissionExplanationView.swift */,
 				A20000000000000000000008 /* EmptyStateView.swift */,
-				A2000000000000000000000C /* AppIconView.swift */,
 				A2000000000000000000000E /* PhotoReviewView.swift */,
 				A20000000000000000000010 /* ReviewSummaryView.swift */,
 			);
@@ -128,6 +139,7 @@
 			buildPhases = (
 				A60000000000000000000001 /* Sources */,
 				A30000000000000000000001 /* Frameworks */,
+				A30000000000000000000002 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -183,7 +195,6 @@
 				A10000000000000000000005 /* PermissionExplanationView.swift in Sources */,
 				A10000000000000000000008 /* EmptyStateView.swift in Sources */,
 				A10000000000000000000009 /* PhotoAsset.swift in Sources */,
-				A1000000000000000000000B /* AppIconView.swift in Sources */,
 				A1000000000000000000000D /* PhotoReviewView.swift in Sources */,
 				A1000000000000000000000F /* ReviewSummaryView.swift in Sources */,
 			);
@@ -255,6 +266,7 @@
 		AA0000000000000000000003 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
@@ -276,6 +288,7 @@
 		AA0000000000000000000004 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
