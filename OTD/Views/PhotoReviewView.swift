@@ -11,7 +11,7 @@ struct PhotoReviewView: View {
         ZStack {
             Color.black.ignoresSafeArea()
 
-            if let photo = viewModel.currentPhoto {
+            if viewModel.currentPhoto != nil {
                 TabView(selection: Binding(
                     get: { viewModel.currentIndex },
                     set: { viewModel.goToPhoto($0) }
